@@ -1,0 +1,272 @@
+#1 Files and directory management
+
+
+
+
+1. ls = list file and folder
+2. cd = change directory
+3. ped = show current path
+4. mkdir = create folder
+5. rm -rf = delete files and folder
+6. cp = copy files
+7. mv = move or rename files
+
+
+
+
+
+
+
+#2 file viewing and editing
+
+
+
+cat = view file content
+less = scroll through file
+head = first line of file
+tail -f = live file update
+nano = simple text editor
+vim = advanced editor
+
+
+
+
+
+#3 Search and find
+
+
+find = locate files
+grep = search text in files
+locate = fast file search
+which = find command path
+
+
+
+
+#4 permission and ownership
+
+
+chmod = change permission
+2. chown = change owner
+3. sudo = run as admin
+4. ls -l = see permission
+
+
+#5 process management
+
+ps = show process
+kill = stop process
+kill -9 = force kill
+
+
+
+#6 package management
+
+apt update = update package
+apt upgrade = upgrade system
+apt install = install packagae
+apt remove = remove package
+
+
+
+
+#################### usefull tips #####################
+
+
+
+-- use tab for aut0 complete
+**--**use history to see past commands
+-- use ctrl+c to stop command
+-- use man <command> for help
+
+
+
+
+
+
+
+
+
+
+
+
+
+#### scenario based question
+
+
+
+
+Question 1: Users report the server is slow. What do you check?
+
+
+Answer: Identify whether CPU, memory, or disk is the bottleneck.
+
+
+
+uptime = check load average
+top = check cpu comsuming processes
+free -h = check ram usage
+df -h = check disk usage
+
+
+------------------------------------
+
+Question 2: Root partition is 100% full.
+
+
+Answer: Locate and clean large files/logs.
+
+
+
+df -h  = check disk usage
+du -sh = find large directories
+find /type f -size +500m =find large files
+------------------------------------
+
+Question 3: Nginx/Apache is not running.
+
+
+
+Answer: Check logs, fix root cause, restart service.
+
+
+
+
+sustemctl status nginx = check status
+journalctl -u nginx = check logs
+
+
+
+
+
+------------------------------------
+
+
+
+Question 4: Users cannot open the website.
+
+
+
+Answer: Check service, port, firewall, and network.
+
+
+
+
+curl localhost = test locally (check webserver is respond)
+ping google.com = test internet / network connection
+ss -tulpn | grep 80 = check if port 80 is listening
+systemctl status ngginx = verify weeb server status
+
+
+
+------------------------------------
+
+
+Question 5: CPU usage is 100%.
+
+
+
+
+
+
+Answer = identify the process, verify whether it is legitimate, check logs, and then stop or fix the application causing high CPU usage.
+
+
+
+top = shows the process consuming maximum cpu
+ps -fp PID = terminate process if required
+kill -9 pid = force kill if not stoppping
+
+
+
+
+------------------------------------
+
+
+
+Question 6: Memory utilization is very high. What will you do?
+
+
+
+
+Answer = Identify which application is consuming memory and either restart it, optimize it, or increase memory if required.
+
+
+
+
+free -h = check memory
+top = monitor in real time
+ps aux --sort=-%mem | head = find top memory consumers
+
+
+------------------------------------
+
+
+Question 7: A user cannot log in to the Linux server.
+
+
+
+Answer = The issue may be due to a locked account, expired password, incorrect permissions, or authentication failure.
+
+
+
+
+
+
+id username = verify user exists
+passwd -s username = check account status
+tail -f /var/log/secure = check authentication logs
+ls -ld /home/username = check home directory
+
+
+
+------------------------------------
+
+
+
+Question 8: application is unable to start because port 8080 is already occupied
+
+
+
+Answer = Free the port or configure the application to use a different port
+
+
+
+
+ss- tulpn | grep 8080 = find process using the port
+kill pid = kill process if required
+
+
+
+
+------------------------------------
+Question 9 : application cannot access a file . how do you troubleshoot
+
+
+answer = Ensure the application user has proper access permissions.
+
+
+
+
+ls -l file.txt = check permission
+chmod 755 file.txt  = change permissions
+chown user:user file.txt = change ownership
+
+------------------------------------
+
+
+Question 10:A scheduled backup did not run( Cron Job Not Running)
+
+Answer = Verify cron syntax, permissions, and service status
+
+
+
+crontab -l = check cron entries
+systemctl status crond = check cron service
+grep cron / var/log/cron = check cron logs
+
+
+
+------------------------------------
+
+
